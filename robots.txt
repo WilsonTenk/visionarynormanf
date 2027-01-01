@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wilsontenk.github.io/visionarynormanf/sitemap.xml
+Sitemap: https://visionarynormanfoundation.com/sitemap.xml
