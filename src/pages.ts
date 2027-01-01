@@ -1,9 +1,9 @@
 import type { Page } from './types';
 
 // Used by the app and by vite.config.ts, which writes one HTML file per page.
-// If the site moves to its own domain, change SITE here and `base` in vite.config.ts.
-export const ORIGIN = 'https://wilsontenk.github.io';
-export const BASE = '/visionarynormanf/';
+// The domain itself is set in public/CNAME (GitHub Pages reads it on every publish).
+export const ORIGIN = 'https://visionarynormanfoundation.com';
+export const BASE = '/';
 export const SITE = ORIGIN + BASE;
 
 export const pages: Record<Page, { path: string; title: string; description: string }> = {
