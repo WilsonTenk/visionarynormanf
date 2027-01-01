@@ -1,31 +1,16 @@
 import { useState } from 'react';
 import { PauseIcon, PlayIcon } from '@phosphor-icons/react';
 import { motion } from 'motion/react';
+import { BASE } from '../pages';
 import { PageLink } from '../router';
-import Photo, { type PhotoName } from './Photo';
 import { DonateButton } from './ui';
 
 const INTRO =
   "Through education, health initiatives, leadership development, and philanthropic efforts, we're building a brighter future for every community we serve.";
 
-interface HeroPhoto {
-  photo: PhotoName;
-  position: string;
-}
-
-// These photos are kept for the hero, so nothing here repeats further down the home page.
-const community: HeroPhoto[] = [
-  { photo: 'VNF 8.jpg', position: '58% 50%' },
-  { photo: 'VNF 9.jpg', position: '24% 50%' },
-];
-const team: HeroPhoto[] = [
-  { photo: 'Norman pc.jpg', position: '46% 50%' },
-  { photo: 'Dr. Abena Yeboah.jpg', position: '53% 50%' },
-  { photo: 'Emmanuel Brobbery pc.jpg', position: '54% 50%' },
-  { photo: 'Baaba pc.jpg', position: '50% 50%' },
-  { photo: 'Sussie pc.jpg', position: '50% 50%' },
-  { photo: 'Dr. Abigail Adu.png', position: '43% 50%' },
-];
+// Close crops of different people in two outreach photos (VNF 8 and VNF 9).
+// Those photos are kept for the hero, so nothing here repeats further down the home page.
+const people = ['waving', 'smiling', 'blue-cap', 'child', 'walking', 'bag', 'looking'];
 
 const shuffle = <T,>(list: T[]): T[] => {
   const out = [...list];
@@ -36,22 +21,23 @@ const shuffle = <T,>(list: T[]): T[] => {
   return out;
 };
 
-/** One community photo and three people, favouring the ones not shown on the last visit. */
-function pickPhotos(): HeroPhoto[] {
+/** Four people, starting with the ones not shown on the last visit. */
+function pickPeople(): string[] {
   const key = 'vnf-hero';
   let last: string[] = [];
   try { last = JSON.parse(localStorage.getItem(key) ?? '[]'); } catch { /* storage is unavailable */ }
-  const seen = (p: HeroPhoto) => last.includes(p.photo);
-  const fresh = shuffle(team.filter((p) => !seen(p)));
-  const people = [...fresh.slice(0, 2), ...shuffle([...fresh.slice(2), ...team.filter(seen)])].slice(0, 3);
-  const place = shuffle(community.filter((p) => !seen(p)))[0] ?? community[0];
-  const picked = shuffle([place, ...people]);
-  try { localStorage.setItem(key, JSON.stringify(picked.map((p) => p.photo))); } catch { /* storage is unavailable */ }
+  const seen = (p: string) => last.includes(p);
+  const order = [...shuffle(people.filter((p) => !seen(p))), ...shuffle(people.filter(seen))];
+  // The girl in 'child' is also visible in 'blue-cap', so only the first of the two is used.
+  const pair = ['child', 'blue-cap'];
+  const skip = order.filter((p) => pair.includes(p))[1];
+  const picked = shuffle(order.filter((p) => p !== skip).slice(0, 4));
+  try { localStorage.setItem(key, JSON.stringify(picked)); } catch { /* storage is unavailable */ }
   return picked;
 }
 
 // Chosen once per page load, so the photos change on refresh but not while browsing.
-const photos = pickPhotos();
+const shown = pickPeople();
 
 /* The figures from the logo: a round head that bounces on a rounded body. */
 const figures = [
@@ -87,7 +73,7 @@ export default function Hero() {
         <div
           className={`flex h-[24rem] items-end gap-2.5 sm:h-[32rem] sm:gap-4 lg:h-auto ${paused ? 'figures-paused' : ''}`}
           role="img"
-          aria-label="Foundation leaders, volunteers and community members"
+          aria-label="Foundation volunteers and community members"
         >
           {figures.map((f, i) => {
             const land = 0.55 + i * 0.16 + FALL;
@@ -110,13 +96,7 @@ export default function Hero() {
                   transition={{ type: 'spring', bounce: 0.12, duration: 0.9, delay: i * 0.1 }}
                 >
                   <div className="figure-body h-full overflow-hidden rounded-t-full bg-[#1c55ad]" style={beat}>
-                    <Photo
-                      name={photos[i].photo}
-                      position={photos[i].position}
-                      loading="eager"
-                      sizes="(min-width: 1024px) 800px, 450px"
-                      className="h-[114%] w-full max-w-none object-cover"
-                    />
+                    <img src={`${BASE}photos/hero-${shown[i]}.webp`} alt="" className="size-full object-cover" />
                   </div>
                 </motion.div>
               </div>

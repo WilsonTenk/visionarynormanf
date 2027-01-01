@@ -10,7 +10,7 @@ const stats = [
   { value: '500+', label: 'Students supported' },
   { value: '15+', label: 'Communities reached' },
   { value: '1,200+', label: 'Lives impacted' },
-  { value: '10+', label: 'Programs running' },
+  { value: '6', label: 'Programs running' },
 ];
 
 const beliefs = [
