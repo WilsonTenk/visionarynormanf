@@ -1,248 +1,148 @@
-import { motion, AnimatePresence } from 'motion/react';
-import { Heart, Handshake, Mail, MessageSquare, Clipboard, Send, Lock, Landmark, CreditCard, ChevronRight, Activity, Star, Users, Building2, UserRound, MapPin } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import type { FormEvent } from 'react';
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, WhatsappLogoIcon } from '@phosphor-icons/react';
+import { motion } from 'motion/react';
+import { openWhatsApp, PAYSTACK_URL } from '../content';
+import Photo from './Photo';
+import { Field, PageHeader } from './ui';
 
-export default function Involved() {
-  const [activeTab, setActiveTab] = useState<'donate' | 'volunteer' | 'partner'>('donate');
-  const [donateForm, setDonateForm] = useState({ fname: '', lname: '', email: '', phone: '', org: '', msg: '' });
+const WHATSAPP = '233530441589';
+const ACCOUNT = '1050463092413';
+
+const tabs = [
+  { id: 'donate', label: 'Donate' },
+  { id: 'volunteer', label: 'Volunteer' },
+  { id: 'partner', label: 'Partner' },
+] as const;
+type Tab = (typeof tabs)[number]['id'];
+
+const invites = {
+  volunteer: {
+    title: 'Volunteer with us',
+    desc: "We're always looking for passionate individuals to join our field teams and help us reach more communities.",
+    message: 'I would like to volunteer for your programs.',
+    photo: 'VNF 9.jpg',
+    alt: 'Foundation volunteers with families at an outreach',
+  },
+  partner: {
+    title: 'Partner with us',
+    desc: 'Collaborate with us to scale our programs and create a lasting social impact across Ghana.',
+    message: 'I am interested in exploring a partnership with your foundation.',
+    photo: 'VNF 6.jpg',
+    alt: 'The founder shaking hands with a traditional leader',
+  },
+} as const;
+
+function Donate() {
   const [copied, setCopied] = useState(false);
 
-  const copyAcc = () => {
-    navigator.clipboard.writeText('1050463092413');
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
 
-  const sendWhatsApp = (type: string) => {
-    const num = '233530441589';
-    let text = '';
-    
-    if (type === 'donate') {
-      const { fname, lname, email, phone, org, msg } = donateForm;
-      text = `Hello Visionary Norman Foundation Team,%0A%0AMy name is ${encodeURIComponent((fname + ' ' + lname).trim())} and I would like to confirm a donation.%0A%0AEmail: ${encodeURIComponent(email)}%0APhone: ${encodeURIComponent(phone)}%0AOrganization: ${encodeURIComponent(org)}%0AMessage: ${encodeURIComponent(msg)}%0A%0AThank you!`;
-    } else if (type === 'volunteer') {
-      text = `Hello Visionary Norman Foundation Team,%0A%0AI would like to volunteer for your programs.%0A%0AThank you!`;
-    } else if (type === 'partner') {
-      text = `Hello Visionary Norman Foundation Team,%0A%0AI am interested in exploring a partnership with your foundation.%0A%0AThank you!`;
-    }
-    
-    window.open(`https://wa.me/${num}?text=${text}`, '_blank');
+  const confirm = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const get = (key: string) => String(data.get(key) ?? '').trim();
+    openWhatsApp(WHATSAPP, [
+      'Hello Visionary Norman Foundation Team,', '',
+      `My name is ${get('fname')} ${get('lname')} and I would like to confirm a donation.`, '',
+      `Email: ${get('email')}`,
+      `Phone: ${get('phone')}`, '',
+      'Thank you!',
+    ]);
   };
 
   return (
-    <div className="pb-24 overflow-hidden text-vnf-navy">
-      {/* Hero */}
-      <section className="bg-vnf-navy py-20 sm:py-32 px-5 text-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-radial-from-center from-vnf-blue/20 to-transparent blur-3xl opacity-50" />
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="relative z-1 max-w-4xl mx-auto"
-        >
-          <div className="inline-block px-4 py-1.5 bg-vnf-green/10 rounded-full text-vnf-green text-[10px] font-bold tracking-widest uppercase mb-8">
-            Take Action
-          </div>
-          <h1 className="font-serif text-[2.75rem] sm:text-5xl lg:text-7xl font-extrabold text-white mb-6 leading-tight">Get Involved</h1>
-          <p className="text-white/60 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed px-4">
-            There are many ways to support our mission — donate, volunteer your time, or partner with us to multiply your impact.
-          </p>
-        </motion.div>
-      </section>
+    <>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <div className="flex flex-col items-start rounded-3xl bg-navy p-7 text-white sm:p-10">
+          <h2 className="text-3xl font-semibold tracking-[-0.025em]">Pay online</h2>
+          <p className="mt-3 mb-10 max-w-md text-lg text-white/90">Donate securely via card, mobile money, or bank transfer through Paystack.</p>
+          <a href={PAYSTACK_URL} target="_blank" rel="noreferrer" className="btn btn-white mt-auto min-h-14 text-lg">
+            Donate with Paystack <ArrowUpRightIcon size={20} />
+          </a>
+        </div>
+        <div className="rounded-3xl bg-mist p-7 sm:p-10">
+          <h2 className="text-3xl font-semibold tracking-[-0.025em]">Bank transfer</h2>
+          <dl className="mt-6 text-lg">
+            <div className="flex flex-wrap justify-between gap-x-6 border-b border-line py-3"><dt className="text-muted">Bank</dt><dd className="font-semibold">Fidelity Bank (Ghana)</dd></div>
+            <div className="flex flex-wrap justify-between gap-x-6 border-b border-line py-3"><dt className="text-muted">Account name</dt><dd className="font-semibold">VN FOUNDATION</dd></div>
+            <div className="flex flex-wrap justify-between gap-x-6 py-3"><dt className="text-muted">Account number</dt><dd className="font-semibold tabular-nums">{ACCOUNT}</dd></div>
+          </dl>
+          <button onClick={() => navigator.clipboard.writeText(ACCOUNT).then(() => setCopied(true), () => {})} className="btn btn-line mt-4 min-w-52">
+            {copied ? <CheckIcon size={20} /> : <CopyIcon size={20} />}
+            <span aria-live="polite">{copied ? 'Copied' : 'Copy account number'}</span>
+          </button>
+        </div>
+      </div>
 
-      {/* Tabs */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 -mt-10 mb-16 relative z-10">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="bg-white rounded-[2.5rem] shadow-2xl p-3 sm:p-4 flex flex-col sm:flex-row justify-center gap-2 border border-slate-100"
-        >
-          {[
-            { id: 'donate', label: 'Donate', icon: CreditCard },
-            { id: 'volunteer', label: 'Volunteer', icon: Heart },
-            { id: 'partner', label: 'Partner', icon: Handshake },
-          ].map((tab) => (
+      <div className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <h2 className="title-lg">Already donated?</h2>
+          <p className="lead mt-4 max-w-sm">Please let us know so we can acknowledge your gift.</p>
+        </div>
+        <form onSubmit={confirm} className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+          <Field label="First name" name="fname" autoComplete="given-name" required />
+          <Field label="Last name" name="lname" autoComplete="family-name" required />
+          <Field label="Email address" name="email" type="email" autoComplete="email" required />
+          <Field label="Phone number" name="phone" type="tel" autoComplete="tel" />
+          <button className="btn btn-pink mt-2 min-h-14 text-lg sm:col-span-2">
+            <WhatsappLogoIcon size={22} /> Confirm in WhatsApp
+          </button>
+        </form>
+      </div>
+    </>
+  );
+}
+
+export default function Involved() {
+  const [tab, setTab] = useState<Tab>('donate');
+  const invite = tab === 'donate' ? null : invites[tab];
+
+  return (
+    <>
+      <PageHeader title="Get involved">
+        There are many ways to support our mission: donate, volunteer your time, or partner with us to multiply your impact.
+      </PageHeader>
+
+      <section className="wrap pb-20 lg:pb-32">
+        <div role="group" aria-label="Ways to help" className="mb-10 flex rounded-full bg-mist p-1.5 sm:inline-flex">
+          {tabs.map((t) => (
             <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center justify-center gap-3 px-8 py-4 rounded-full font-black text-sm tracking-wide transition-all cursor-pointer ${
-                activeTab === tab.id
-                  ? 'bg-linear-to-br from-vnf-blue to-vnf-green text-white shadow-xl shadow-vnf-blue/20'
-                  : 'text-slate-400 hover:text-vnf-navy hover:bg-slate-50'
-              }`}
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              aria-pressed={t.id === tab}
+              className={`relative min-h-12 flex-1 rounded-full px-4 text-base font-semibold transition-colors sm:px-8 ${t.id === tab ? 'text-white' : 'text-muted hover:text-ink'}`}
             >
-              <tab.icon size={18} />
-              {tab.label}
+              {t.id === tab && (
+                <motion.span layoutId="involved-tab" className="absolute inset-0 rounded-full bg-ink" transition={{ type: 'spring', bounce: 0, duration: 0.35 }} />
+              )}
+              <span className="relative">{t.label}</span>
             </button>
           ))}
-        </motion.div>
-      </div>
+        </div>
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-6">
-        <AnimatePresence mode="wait">
-          {activeTab === 'donate' ? (
-            <motion.div 
-              key="donate"
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.02 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-12 sm:space-y-20"
-            >
-              <div className="text-center max-w-2xl mx-auto">
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-vnf-navy mb-4 leading-tight">Your Gift Creates Change</h2>
-                <p className="text-slate-500 leading-relaxed font-medium">Every donation goes directly toward programs that transform lives. Choose a giving method below.</p>
-              </div>
-
-              <div className="grid lg:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <motion.div 
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  className="p-10 rounded-[2.5rem] bg-linear-to-br from-vnf-blue/5 to-vnf-green/5 border-2 border-vnf-blue/10 text-center flex flex-col items-center group shadow-sm hover:shadow-md transition-all"
+        <div key={tab} className="page-in">
+          {invite ? (
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <Photo name={invite.photo} alt={invite.alt} sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] w-full rounded-3xl bg-mist object-cover" />
+              <div>
+                <h2 className="title-lg">{invite.title}</h2>
+                <p className="lead mt-5 max-w-md">{invite.desc}</p>
+                <button
+                  onClick={() => openWhatsApp(WHATSAPP, ['Hello Visionary Norman Foundation Team,', '', invite.message, '', 'Thank you!'])}
+                  className="btn btn-pink mt-8 min-h-14 text-lg"
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-linear-to-br from-vnf-blue to-vnf-green flex items-center justify-center text-white mb-6 shadow-lg shadow-vnf-blue/20 group-hover:scale-110 transition-transform">
-                    <CreditCard size={32} />
-                  </div>
-                  <h3 className="text-xl font-bold text-vnf-navy mb-4">Pay Online</h3>
-                  <p className="text-sm text-slate-500 mb-10 leading-relaxed font-medium">Donate securely via card, mobile money, or bank transfer through Paystack.</p>
-                  <a 
-                    href="https://paystack.shop/pay/calxutqm30" 
-                    target="_blank" 
-                    rel="noreferrer"
-                    className="btn-accent w-full justify-center group/btn shadow-lg"
-                  >
-                    <Lock size={18} /> Donate via Paystack
-                  </a>
-                </motion.div>
-
-                <motion.div 
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  className="p-10 rounded-[2.5rem] bg-white border-2 border-slate-100 text-center flex flex-col items-center group shadow-sm hover:shadow-md transition-all"
-                >
-                  <div className="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center text-vnf-blue mb-6 border border-slate-100 group-hover:scale-110 transition-transform">
-                    <Landmark size={32} />
-                  </div>
-                  <h3 className="text-xl font-bold text-vnf-navy mb-4">Bank Transfer</h3>
-                  <p className="text-sm text-slate-500 mb-8 leading-relaxed font-medium">Send funds directly to our bank account using the details below.</p>
-                  <div className="w-full bg-slate-50 rounded-2xl p-6 text-left border border-slate-100">
-                    <div className="text-[10px] font-black text-vnf-blue uppercase tracking-widest mb-4 flex items-center gap-2">
-                      <Landmark size={14} /> Fidelity Bank (Ghana)
-                    </div>
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-center pb-3 border-b border-slate-200">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Account Name</span>
-                        <span className="text-[11px] font-black text-vnf-navy text-right">VN FOUNDATION</span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Account Number</span>
-                        <div className="flex items-center gap-2">
-                          <span className="text-sm font-black text-vnf-navy tracking-tight">1050463092413</span>
-                          <button 
-                            onClick={copyAcc}
-                            className="p-2 rounded-lg bg-vnf-blue border border-vnf-blue text-[10px] font-bold text-white hover:bg-vnf-navy transition-all cursor-pointer"
-                          >
-                            {copied ? 'Copied' : <Clipboard size={12} />}
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
+                  <WhatsappLogoIcon size={22} /> Start a conversation
+                </button>
               </div>
-
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="max-w-xl mx-auto p-8 sm:p-10 rounded-[2.5rem] bg-white border border-slate-200 shadow-2xl shadow-vnf-navy/5"
-              >
-                <h3 className="text-2xl font-bold text-vnf-navy mb-2 flex items-center gap-3 leading-tight">
-                  <MessageSquare className="text-vnf-green" /> Confirm Donation
-                </h3>
-                <p className="text-sm text-slate-500 mb-8 leading-relaxed font-medium">After donating, please let us know so we can acknowledge your gift.</p>
-                
-                <div className="grid sm:grid-cols-2 gap-5 mb-5">
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black text-vnf-navy uppercase tracking-widest ml-1">First Name</label>
-                    <input 
-                      type="text" 
-                      placeholder="Abraham"
-                      className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-[1.25rem] focus:outline-none focus:border-vnf-blue/50 focus:ring-4 ring-vnf-blue/5 transition-all outline-none font-medium placeholder:text-slate-300"
-                      onChange={(e) => setDonateForm({ ...donateForm, fname: e.target.value })}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black text-vnf-navy uppercase tracking-widest ml-1">Last Name</label>
-                    <input 
-                      type="text" 
-                      placeholder="Norman"
-                      className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-[1.25rem] focus:outline-none focus:border-vnf-blue/50 focus:ring-4 ring-vnf-blue/5 transition-all outline-none font-medium placeholder:text-slate-300"
-                      onChange={(e) => setDonateForm({ ...donateForm, lname: e.target.value })}
-                    />
-                  </div>
-                </div>
-                <div className="space-y-5 mb-10">
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black text-vnf-navy uppercase tracking-widest ml-1">Email Address</label>
-                    <input 
-                      type="email" 
-                      placeholder="you@example.com"
-                      className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-[1.25rem] focus:outline-none focus:border-vnf-blue/50 focus:ring-4 ring-vnf-blue/5 transition-all outline-none font-medium placeholder:text-slate-300"
-                      onChange={(e) => setDonateForm({ ...donateForm, email: e.target.value })}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-[10px] font-black text-vnf-navy uppercase tracking-widest ml-1">Phone Number</label>
-                    <input 
-                      type="tel" 
-                      placeholder="+233 ..."
-                      className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-[1.25rem] focus:outline-none focus:border-vnf-blue/50 focus:ring-4 ring-vnf-blue/5 transition-all outline-none font-medium placeholder:text-slate-300"
-                      onChange={(e) => setDonateForm({ ...donateForm, phone: e.target.value })}
-                    />
-                  </div>
-                </div>
-                <motion.button 
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => sendWhatsApp('donate')}
-                  className="w-full btn-accent justify-center py-5 shadow-xl shadow-vnf-pink/20 rounded-2xl"
-                >
-                  <Send size={18} /> Confirm via WhatsApp
-                </motion.button>
-              </motion.div>
-            </motion.div>
-          ) : (
-            <motion.div 
-              key={activeTab}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="text-center py-20 bg-slate-50 rounded-[2.5rem] border border-slate-200 px-5"
-            >
-              <div className="w-20 h-20 rounded-full bg-linear-to-br from-vnf-blue to-vnf-green mx-auto flex items-center justify-center text-white mb-8 shadow-xl shadow-vnf-blue/20">
-                {activeTab === 'volunteer' ? <Heart size={40} /> : <Handshake size={40} />}
-              </div>
-              <h3 className="text-3xl sm:text-4xl font-serif font-extrabold text-vnf-navy mb-4 leading-tight">Interested in joining our {activeTab} program?</h3>
-              <p className="text-slate-500 mb-10 max-w-xl mx-auto font-medium leading-relaxed">
-                {activeTab === 'volunteer' 
-                  ? "We're always looking for passionate individuals to join our field teams and help us reach more communities."
-                  : "Collaborate with us to scale our programs and create a lasting social impact across Ghana."}
-              </p>
-              <motion.button 
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => sendWhatsApp(activeTab)}
-                className="btn-accent w-full sm:w-auto shadow-2xl"
-              >
-                Start a Conversation <MessageSquare size={20} />
-              </motion.button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </div>
+            </div>
+          ) : <Donate />}
+        </div>
+      </section>
+    </>
   );
 }

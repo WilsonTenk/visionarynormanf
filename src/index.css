@@ -1,55 +1,161 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy: #001A4D;
-  --color-vnf-pink: #EE3766;
-  --color-vnf-navy: #003B95;
-  --color-vnf-blue: #00AEEF;
-  --color-vnf-green: #99CC33;
+  --color-ink: #0b1b3b;
+  --color-muted: #51607a;
+  --color-line: #dbe2ec;
+  --color-mist: #f1f5fa;
+  /* Logo colours. Pink is a shade deeper than the logo so white text on it stays readable. */
+  --color-pink: #d6204f;
+  --color-navy: #003b95;
+  --color-sky: #00aeef;
+  --color-leaf: #99cc33;
 
-  --color-brand-blue: var(--color-vnf-blue);
-  --color-brand-teal: var(--color-vnf-green);
-  --color-brand-accent: var(--color-vnf-pink);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply text-vnf-navy;
+    @apply bg-white text-ink antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled), select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sky);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  .mobile-container {
-    @apply px-5 sm:px-6;
+  .wrap {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 lg:py-32;
   }
 
-  .mobile-card {
-    @apply rounded-[2.5rem] p-8 sm:p-10;
+  .title-xl {
+    @apply font-semibold;
+    font-size: clamp(2.75rem, 6vw, 5.25rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .title-lg {
+    @apply font-semibold;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.028em;
+  }
+  .title-sm {
+    @apply text-xl font-semibold;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+  }
+  .lead {
+    @apply text-lg text-muted sm:text-xl;
+    line-height: 1.5;
   }
 
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-4 sm:py-3 bg-linear-to-br from-vnf-navy to-vnf-blue text-white rounded-2xl sm:rounded-xl font-bold transition-all hover:-translate-y-0.5 active:scale-95 hover:shadow-xl hover:shadow-vnf-blue/20 cursor-pointer;
+  /* Only the named properties transition, so nothing competes with Motion's transforms. */
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-base font-semibold;
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, scale 120ms ease-out;
+  }
+  .btn:active {
+    scale: 0.97;
+  }
+  .btn-pink {
+    @apply bg-pink text-white hover:bg-[#b81641];
+  }
+  .btn-line {
+    @apply border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-white;
+  }
+  .btn-white {
+    @apply bg-white text-ink hover:bg-mist;
+  }
+  .btn-line-light {
+    @apply border border-white/40 text-white hover:bg-white hover:text-ink;
   }
 
-  .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-4 sm:py-3 border-2 border-vnf-navy/10 text-vnf-navy rounded-2xl sm:rounded-xl font-bold transition-all hover:bg-vnf-navy/5 active:scale-95 cursor-pointer;
+  .text-link {
+    @apply inline-flex min-h-11 items-center gap-1.5 font-semibold text-navy underline decoration-navy/30 decoration-2 underline-offset-[6px] hover:decoration-navy;
+    transition: text-decoration-color 160ms ease;
   }
 
-  .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-4 sm:py-3 bg-vnf-pink text-white rounded-2xl sm:rounded-xl font-bold transition-all hover:-translate-y-0.5 active:scale-95 hover:shadow-xl hover:shadow-vnf-pink/20 cursor-pointer;
+  .field {
+    @apply block min-h-13 w-full rounded-xl border border-[#8794ab] bg-white px-4 py-3 text-base text-ink placeholder:text-[#6b7890];
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-navy);
+    box-shadow: 0 0 0 3px rgb(0 174 239 / 0.3);
   }
 }
 
-.hero-grid {
-  background-image: 
-    linear-gradient(rgba(0, 174, 239, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 174, 239, 0.05) 1px, transparent 1px);
-  background-size: 60px 60px;
+/* The one page-level animation: a short fade when a page opens. */
+.page-in {
+  animation: page-in 260ms ease-out;
+}
+@keyframes page-in {
+  from { opacity: 0; }
+}
+
+/* Hero figures: a ball bouncing on each photo holder. The curves are those of a real
+   throw (slowing on the way up, speeding up on the way down). */
+.figure-head {
+  transform-origin: 50% 100%;
+  animation: head-bounce 3s infinite;
+}
+.figure-body {
+  animation: body-dip 3s infinite;
+}
+.figures-paused :is(.figure-head, .figure-body) {
+  animation-play-state: paused;
+}
+@keyframes head-bounce {
+  0% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
+  6% { transform: translateY(7px) scale(1.1, 0.86); animation-timing-function: ease-in; }
+  12% { transform: translateY(0) scale(1, 1); animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1); }
+  56% { transform: translateY(-62%) scale(1, 1); animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes body-dip {
+  0% { transform: translateY(0); animation-timing-function: ease-out; }
+  6% { transform: translateY(7px); animation-timing-function: ease-in-out; }
+  16% { transform: translateY(-2px); animation-timing-function: ease-in-out; }
+  26%, 100% { transform: translateY(0); }
+}
+
+.lightbox {
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+.lightbox::backdrop {
+  background: rgb(7 15 33 / 0.94);
+}
+@starting-style {
+  .lightbox[open] { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+  .figure-head, .figure-body {
+    animation: none !important;
+  }
 }

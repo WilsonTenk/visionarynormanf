@@ -1,0 +1,217 @@
+{
+  "about 4.jpg": {
+    "slug": "about-4",
+    "w": 1204,
+    "h": 1280,
+    "widths": [
+      480,
+      960,
+      1204
+    ]
+  },
+  "Baaba pc.jpg": {
+    "slug": "baaba-pc",
+    "w": 2052,
+    "h": 1818,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "Dr. Abena Yeboah.jpg": {
+    "slug": "dr-abena-yeboah",
+    "w": 1242,
+    "h": 830,
+    "widths": [
+      480,
+      960,
+      1242
+    ]
+  },
+  "Dr. Abigail Adu.png": {
+    "slug": "dr-abigail-adu",
+    "w": 698,
+    "h": 561,
+    "widths": [
+      480,
+      698
+    ]
+  },
+  "Dr. Sussie Anku.jpg": {
+    "slug": "dr-sussie-anku",
+    "w": 1024,
+    "h": 731,
+    "widths": [
+      480,
+      960,
+      1024
+    ]
+  },
+  "Emmanuel Brobbery pc.jpg": {
+    "slug": "emmanuel-brobbery-pc",
+    "w": 826,
+    "h": 651,
+    "widths": [
+      480,
+      826
+    ]
+  },
+  "fts 1.jpg": {
+    "slug": "fts-1",
+    "w": 1081,
+    "h": 1212,
+    "widths": [
+      480,
+      960,
+      1081
+    ]
+  },
+  "Lambussie 1.jpg": {
+    "slug": "lambussie-1",
+    "w": 1280,
+    "h": 476,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "Norman pc.jpg": {
+    "slug": "norman-pc",
+    "w": 942,
+    "h": 813,
+    "widths": [
+      480,
+      942
+    ]
+  },
+  "sch flyer 1.jpg": {
+    "slug": "sch-flyer-1",
+    "w": 2168,
+    "h": 2239,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "sch flyer.jpg": {
+    "slug": "sch-flyer",
+    "w": 2168,
+    "h": 2560,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "scholarship pc.png": {
+    "slug": "scholarship-pc",
+    "w": 1024,
+    "h": 1194,
+    "widths": [
+      480,
+      960,
+      1024
+    ]
+  },
+  "school 1.jpg": {
+    "slug": "school-1",
+    "w": 1336,
+    "h": 1625,
+    "widths": [
+      480,
+      960,
+      1336
+    ]
+  },
+  "Sussie pc.jpg": {
+    "slug": "sussie-pc",
+    "w": 1832,
+    "h": 2139,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "vnf 4.jpg": {
+    "slug": "vnf-4",
+    "w": 1280,
+    "h": 720,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "vnf 5.jpeg": {
+    "slug": "vnf-5",
+    "w": 800,
+    "h": 534,
+    "widths": [
+      480,
+      800
+    ]
+  },
+  "VNF 6.jpg": {
+    "slug": "vnf-6",
+    "w": 1242,
+    "h": 837,
+    "widths": [
+      480,
+      960,
+      1242
+    ]
+  },
+  "VNF 7.jpg": {
+    "slug": "vnf-7",
+    "w": 1280,
+    "h": 872,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "VNF 8.jpg": {
+    "slug": "vnf-8",
+    "w": 1242,
+    "h": 931,
+    "widths": [
+      480,
+      960,
+      1242
+    ]
+  },
+  "VNF 9.jpg": {
+    "slug": "vnf-9",
+    "w": 1280,
+    "h": 960,
+    "widths": [
+      480,
+      960,
+      1280
+    ]
+  },
+  "WhatsApp-Image-at-AM-1-2.jpg": {
+    "slug": "whatsapp-image-at-am-1-2",
+    "w": 650,
+    "h": 434,
+    "widths": [
+      480,
+      650
+    ]
+  },
+  "women.jpg": {
+    "slug": "women",
+    "w": 2048,
+    "h": 1364,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  }
+}
